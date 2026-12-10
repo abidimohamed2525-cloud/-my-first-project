@@ -5,13 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عالمي البرمجي</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -19,111 +14,48 @@ body {
   color: white;
   line-height: 1.8;
 }
-
-header {
-  background: #111c32;
-  padding: 20px;
-  text-align: center;
-}
-
-header h1 {
-  color: #38bdf8;
-  margin: 0;
-}
-
+header, footer { background: #111c32; text-align: center; padding: 20px; }
+header h1 { color: #38bdf8; margin: 0; }
 nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 15px;
-  background: #16243d;
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 20px; padding: 15px; background: #16243d;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-}
-
-nav a:hover {
-  color: #38bdf8;
-}
-
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #38bdf8; }
 .hero {
-  text-align: center;
-  padding: 65px 20px;
+  text-align: center; padding: 55px 20px;
   background: linear-gradient(135deg, #111c32, #172554);
 }
-
-.hero h2 {
-  font-size: 30px;
-  color: #38bdf8;
+.hero h2 { color: #38bdf8; }
+.container { width: 90%; max-width: 1000px; margin: auto; padding: 30px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 20px; }
+.card, .lesson, .quiz {
+  background: #16243d; padding: 22px; border-radius: 12px;
+  border: 1px solid #263b5d; margin-bottom: 22px;
 }
-
-.container {
-  width: 90%;
-  max-width: 1000px;
-  margin: auto;
-  padding: 35px 0;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  background: #16243d;
-  padding: 22px;
-  border-radius: 12px;
-  border: 1px solid #263b5d;
-}
-
-.card h3, section h2 {
-  color: #38bdf8;
-}
-
-.btn {
-  display: inline-block;
-  background: #0284c7;
-  color: white;
-  text-decoration: none;
-  padding: 10px 18px;
-  border-radius: 8px;
+h2, h3 { color: #38bdf8; }
+.btn, button {
+  display: inline-block; background: #0284c7; color: white;
+  text-decoration: none; padding: 10px 18px; border: 0;
+  border-radius: 8px; cursor: pointer; font-size: 16px;
   margin-top: 10px;
 }
-
-.btn:hover {
-  background: #0369a1;
-}
-
-.lesson {
-  background: #111c32;
-  padding: 25px;
-  border-radius: 12px;
-  margin-top: 25px;
-}
-
+.btn:hover, button:hover { background: #0369a1; }
 pre {
-  background: #050b16;
-  padding: 15px;
-  border-radius: 8px;
-  direction: ltr;
-  text-align: left;
-  overflow-x: auto;
-  color: #7dd3fc;
+  background: #050b16; padding: 15px; border-radius: 8px;
+  direction: ltr; text-align: left; overflow-x: auto; color: #7dd3fc;
 }
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #111c32;
-  color: #aaa;
+.question {
+  background: #0b1120; padding: 15px; margin: 15px 0;
+  border-radius: 8px;
+}
+.question label { display: block; padding: 5px; cursor: pointer; }
+#result {
+  margin-top: 20px; padding: 15px; border-radius: 8px;
+  background: #0b1120; font-weight: bold;
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -147,73 +79,89 @@ footer {
 
 <section id="courses">
   <h2>ماذا تريد أن تتعلم؟</h2>
-
   <div class="cards">
-
     <div class="card">
       <h3>تعلم البرمجة</h3>
       <p>ابدأ تعلم HTML واكتشف أساسيات بناء المواقع.</p>
       <a href="#lesson-html" class="btn">ابدأ التعلم</a>
     </div>
-
     <div class="card">
       <h3>الذكاء الاصطناعي</h3>
       <p>اكتشف الذكاء الاصطناعي وكيف يعمل.</p>
       <a href="#lesson-ai" class="btn">اكتشف المزيد</a>
     </div>
-
     <div class="card">
       <h3>تطوير المواقع</h3>
-      <p>تعلم كيف تصمم مواقع جميلة باستخدام CSS.</p>
+      <p>تعلم تنسيق المواقع باستخدام CSS.</p>
       <a href="#lesson-css" class="btn">ابدأ التعلم</a>
     </div>
-
   </div>
 </section>
 
 <section class="lesson" id="lesson-html">
   <h2>الدرس الأول: مقدمة في HTML</h2>
   <p>HTML هي لغة تستخدم لبناء هيكل صفحات الويب.</p>
-
   <h3>أول كود لك:</h3>
   <pre><code>&lt;h1&gt;مرحبا بالعالم&lt;/h1&gt;
 &lt;p&gt;أنا أتعلم البرمجة&lt;/p&gt;</code></pre>
-
-  <h3>ماذا تعني الأوامر؟</h3>
   <p><strong>h1:</strong> لإنشاء عنوان رئيسي.</p>
   <p><strong>p:</strong> لإنشاء فقرة نصية.</p>
+</section>
 
-  <p>مبروك! لقد تعرفت على أول عناصر HTML.</p>
+<section class="quiz" id="quiz-html">
+  <h2>اختبر معلوماتك في HTML</h2>
+  <p>أجب عن الأسئلة الثلاثة ثم اضغط على زر التصحيح.</p>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <h3>السؤال الأول: ما وظيفة HTML؟</h3>
+      <label><input type="radio" name="q1" value="a"> تعديل ألوان الصفحة فقط</label>
+      <label><input type="radio" name="q1" value="b"> بناء هيكل صفحة الويب</label>
+      <label><input type="radio" name="q1" value="c"> تشغيل الألعاب فقط</label>
+    </div>
+
+    <div class="question">
+      <h3>السؤال الثاني: ما الوسم المستخدم لكتابة فقرة؟</h3>
+      <label><input type="radio" name="q2" value="a"> &lt;h1&gt;</label>
+      <label><input type="radio" name="q2" value="b"> &lt;img&gt;</label>
+      <label><input type="radio" name="q2" value="c"> &lt;p&gt;</label>
+    </div>
+
+    <div class="question">
+      <h3>السؤال الثالث: ما الوسم المستخدم للعنوان الرئيسي؟</h3>
+      <label><input type="radio" name="q3" value="a"> &lt;h1&gt;</label>
+      <label><input type="radio" name="q3" value="b"> &lt;p&gt;</label>
+      <label><input type="radio" name="q3" value="c"> &lt;footer&gt;</label>
+    </div>
+
+    <button type="button" onclick="checkAnswers()">تحقق من الإجابات</button>
+    <button type="reset" onclick="document.getElementById('result').textContent=''">إعادة الاختبار</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
 </section>
 
 <section class="lesson" id="lesson-css">
   <h2>الدرس الثاني: مقدمة في CSS</h2>
   <p>CSS لغة تستخدم لتنسيق صفحات الويب وتغيير الألوان والأحجام والخلفيات.</p>
-
-  <h3>مثال بسيط:</h3>
   <pre><code>h1 {
   color: blue;
   font-size: 30px;
 }</code></pre>
-
   <p><strong>color:</strong> يغير لون النص.</p>
   <p><strong>font-size:</strong> يغير حجم الخط.</p>
 </section>
 
 <section class="lesson" id="lesson-ai">
   <h2>الدرس الثالث: مقدمة في الذكاء الاصطناعي</h2>
-  <p>الذكاء الاصطناعي هو مجال في التكنولوجيا يهدف إلى تطوير أنظمة تستطيع تنفيذ مهام تتطلب عادةً قدرات ذهنية بشرية.</p>
-
-  <h3>أمثلة على استخداماته:</h3>
-  <p>• المساعدات الذكية.</p>
-  <p>• ترجمة اللغات.</p>
-  <p>• التعرف على الصور.</p>
-  <p>• المساعدة في التعلم والبحث.</p>
+  <p>الذكاء الاصطناعي مجال يهدف إلى تطوير أنظمة تنفذ مهام تتطلب عادةً قدرات ذهنية بشرية.</p>
+  <p>من أمثلته: المساعدات الذكية، ترجمة اللغات، والتعرف على الصور.</p>
 </section>
 
 <section class="lesson" id="about">
   <h2>من نحن؟</h2>
-  <p>عالمي البرمجي منصة تعليمية بسيطة تساعد المبتدئين على اكتشاف البرمجة والتكنولوجيا والذكاء الاصطناعي.</p>
+  <p>عالمي البرمجي منصة تعليمية تساعد المبتدئين على اكتشاف البرمجة والتكنولوجيا والذكاء الاصطناعي.</p>
 </section>
 
 </main>
@@ -222,8 +170,45 @@ footer {
   <p>© 2026 عالمي البرمجي - جميع الحقوق محفوظة</p>
 </footer>
 
+<script>
+function checkAnswers() {
+  const answers = { q1: "b", q2: "c", q3: "a" };
+  let score = 0;
+  let unanswered = 0;
+
+  for (const question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (selected.value === answers[question]) {
+      score++;
+    }
+  }
+
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.textContent = "أجب عن جميع الأسئلة أولاً. بقيت " + unanswered + " أسئلة.";
+    return;
+  }
+
+  let message = "حاول مرة أخرى، وراجع الدرس ثم أعد الاختبار.";
+  if (score === 3) {
+    message = "ممتاز! لقد أجبت عن جميع الأسئلة بشكل صحيح.";
+  } else if (score === 2) {
+    message = "عمل جيد! بقيت إجابة واحدة لتصل إلى العلامة الكاملة.";
+  }
+
+  result.textContent = "نتيجتك: " + score + " من 3. " + message;
+}
+</script>
+
 </body>
 </html>
+
 
 
 
