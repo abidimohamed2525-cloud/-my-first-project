@@ -7,50 +7,176 @@
 <title>عالمي البرمجي</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-    background: #101827;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 50px 15px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: white;
 }
 
-.container {
-    max-width: 500px;
-    margin: auto;
-    background: #1e293b;
-    padding: 30px;
-    border-radius: 20px;
+header {
+  padding: 22px;
+  background: #111c32;
+  text-align: center;
 }
 
-h1 {
-    color: #38bdf8;
+header h1 {
+  color: #38bdf8;
+  margin: 0;
 }
 
-p {
-    color: #cbd5e1;
-    line-height: 1.8;
+nav {
+  padding: 15px;
+  text-align: center;
+  background: #17243b;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h2 {
+  font-size: 32px;
+  color: #38bdf8;
+}
+
+.hero p {
+  color: #cbd5e1;
+  line-height: 1.9;
 }
 
 button {
-    background: #0284c7;
-    color: white;
-    border: none;
-    padding: 14px 25px;
-    border-radius: 10px;
-    font-size: 17px;
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.container {
+  padding: 30px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.container h2 {
+  text-align: center;
+  color: #38bdf8;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #17243b;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.card h3 {
+  color: #38bdf8;
+}
+
+.card p {
+  color: #cbd5e1;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #111c32;
+  color: #94a3b8;
 }
 </style>
 </head>
 
 <body>
-<div class="container">
-    <h1>مرحباً بك في عالمي البرمجي</h1>
-    <p>أنا أتعلم البرمجة والذكاء الاصطناعي.</p>
-    <button onclick="alert('أهلاً بك في موقعي!')">
-        اضغط هنا
-    </button>
-</div>
+
+<header>
+  <h1>عالمي البرمجي</h1>
+  <p>رحلتك نحو عالم التكنولوجيا والذكاء الاصطناعي</p>
+</header>
+
+<nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#courses">الدروس</a>
+  <a href="#about">من نحن</a>
+</nav>
+
+<section class="hero" id="home">
+  <h2>ابدأ رحلتك نحو المستقبل</h2>
+  <p>
+    تعلم البرمجة والذكاء الاصطناعي
+    واصنع مشاريعك الرقمية بنفسك.
+  </p>
+  <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+    اكتشف الدروس
+  </button>
+</section>
+
+<section class="container" id="courses">
+  <h2>مجالات التعلم</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>💻 تعلم البرمجة</h3>
+      <p>ابدأ تعلم أساسيات البرمجة من الصفر.</p>
+      <button onclick="alert('قريباً: دروس البرمجة!')">
+        اكتشف المزيد
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>🤖 الذكاء الاصطناعي</h3>
+      <p>اكتشف تقنيات الذكاء الاصطناعي وأدواته.</p>
+      <button onclick="alert('قريباً: دروس الذكاء الاصطناعي!')">
+        اكتشف المزيد
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>🌐 تطوير المواقع</h3>
+      <p>تعلم إنشاء وتصميم مواقع الإنترنت.</p>
+      <button onclick="alert('قريباً: دروس تطوير المواقع!')">
+        اكتشف المزيد
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="about">
+  <h2>هدفنا</h2>
+  <p style="text-align:center;line-height:2;color:#cbd5e1">
+    بناء جيل مبدع في التكنولوجيا،
+    قادر على التعلم والابتكار وصناعة المستقبل.
+  </p>
+</section>
+
+<footer>
+  جميع الحقوق محفوظة © 2026 - عالمي البرمجي
+</footer>
+
 </body>
 </html>
+
 
