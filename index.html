@@ -9,6 +9,7 @@
 <style>
 * {
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -16,11 +17,12 @@ body {
   font-family: Arial, sans-serif;
   background: #0b1120;
   color: white;
+  line-height: 1.8;
 }
 
 header {
-  padding: 22px;
   background: #111c32;
+  padding: 20px;
   text-align: center;
 }
 
@@ -30,51 +32,39 @@ header h1 {
 }
 
 nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
   padding: 15px;
-  text-align: center;
-  background: #17243b;
+  background: #16243d;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin: 10px;
+}
+
+nav a:hover {
+  color: #38bdf8;
 }
 
 .hero {
   text-align: center;
-  padding: 75px 20px;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #111c32, #172554);
 }
 
 .hero h2 {
-  font-size: 32px;
+  font-size: 30px;
   color: #38bdf8;
-}
-
-.hero p {
-  color: #cbd5e1;
-  line-height: 1.9;
-}
-
-button {
-  background: #0284c7;
-  color: white;
-  border: none;
-  padding: 14px 25px;
-  border-radius: 10px;
-  font-size: 16px;
-  cursor: pointer;
 }
 
 .container {
-  padding: 30px 20px;
+  width: 90%;
   max-width: 1000px;
   margin: auto;
-}
-
-.container h2 {
-  text-align: center;
-  color: #38bdf8;
+  padding: 35px 0;
 }
 
 .cards {
@@ -84,26 +74,52 @@ button {
 }
 
 .card {
-  background: #17243b;
-  padding: 25px;
-  border-radius: 15px;
-  text-align: center;
+  background: #16243d;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #263b5d;
 }
 
-.card h3 {
+.card h3, section h2 {
   color: #38bdf8;
 }
 
-.card p {
-  color: #cbd5e1;
-  line-height: 1.8;
+.btn {
+  display: inline-block;
+  background: #0284c7;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #0369a1;
+}
+
+.lesson {
+  background: #111c32;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+
+pre {
+  background: #050b16;
+  padding: 15px;
+  border-radius: 8px;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  color: #7dd3fc;
 }
 
 footer {
   text-align: center;
   padding: 25px;
   background: #111c32;
-  color: #94a3b8;
+  color: #aaa;
 }
 </style>
 </head>
@@ -123,60 +139,91 @@ footer {
 
 <section class="hero" id="home">
   <h2>ابدأ رحلتك نحو المستقبل</h2>
-  <p>
-    تعلم البرمجة والذكاء الاصطناعي
-    واصنع مشاريعك الرقمية بنفسك.
-  </p>
-  <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
-    اكتشف الدروس
-  </button>
+  <p>تعلم البرمجة والتكنولوجيا خطوة بخطوة.</p>
+  <a href="#courses" class="btn">ابدأ الآن</a>
 </section>
 
-<section class="container" id="courses">
-  <h2>مجالات التعلم</h2>
+<main class="container">
+
+<section id="courses">
+  <h2>ماذا تريد أن تتعلم؟</h2>
 
   <div class="cards">
 
     <div class="card">
-      <h3>💻 تعلم البرمجة</h3>
-      <p>ابدأ تعلم أساسيات البرمجة من الصفر.</p>
-      <button onclick="alert('قريباً: دروس البرمجة!')">
-        اكتشف المزيد
-      </button>
+      <h3>تعلم البرمجة</h3>
+      <p>ابدأ تعلم HTML واكتشف أساسيات بناء المواقع.</p>
+      <a href="#lesson-html" class="btn">ابدأ التعلم</a>
     </div>
 
     <div class="card">
-      <h3>🤖 الذكاء الاصطناعي</h3>
-      <p>اكتشف تقنيات الذكاء الاصطناعي وأدواته.</p>
-      <button onclick="alert('قريباً: دروس الذكاء الاصطناعي!')">
-        اكتشف المزيد
-      </button>
+      <h3>الذكاء الاصطناعي</h3>
+      <p>اكتشف الذكاء الاصطناعي وكيف يعمل.</p>
+      <a href="#lesson-ai" class="btn">اكتشف المزيد</a>
     </div>
 
     <div class="card">
-      <h3>🌐 تطوير المواقع</h3>
-      <p>تعلم إنشاء وتصميم مواقع الإنترنت.</p>
-      <button onclick="alert('قريباً: دروس تطوير المواقع!')">
-        اكتشف المزيد
-      </button>
+      <h3>تطوير المواقع</h3>
+      <p>تعلم كيف تصمم مواقع جميلة باستخدام CSS.</p>
+      <a href="#lesson-css" class="btn">ابدأ التعلم</a>
     </div>
 
   </div>
 </section>
 
-<section class="container" id="about">
-  <h2>هدفنا</h2>
-  <p style="text-align:center;line-height:2;color:#cbd5e1">
-    بناء جيل مبدع في التكنولوجيا،
-    قادر على التعلم والابتكار وصناعة المستقبل.
-  </p>
+<section class="lesson" id="lesson-html">
+  <h2>الدرس الأول: مقدمة في HTML</h2>
+  <p>HTML هي لغة تستخدم لبناء هيكل صفحات الويب.</p>
+
+  <h3>أول كود لك:</h3>
+  <pre><code>&lt;h1&gt;مرحبا بالعالم&lt;/h1&gt;
+&lt;p&gt;أنا أتعلم البرمجة&lt;/p&gt;</code></pre>
+
+  <h3>ماذا تعني الأوامر؟</h3>
+  <p><strong>h1:</strong> لإنشاء عنوان رئيسي.</p>
+  <p><strong>p:</strong> لإنشاء فقرة نصية.</p>
+
+  <p>مبروك! لقد تعرفت على أول عناصر HTML.</p>
 </section>
 
+<section class="lesson" id="lesson-css">
+  <h2>الدرس الثاني: مقدمة في CSS</h2>
+  <p>CSS لغة تستخدم لتنسيق صفحات الويب وتغيير الألوان والأحجام والخلفيات.</p>
+
+  <h3>مثال بسيط:</h3>
+  <pre><code>h1 {
+  color: blue;
+  font-size: 30px;
+}</code></pre>
+
+  <p><strong>color:</strong> يغير لون النص.</p>
+  <p><strong>font-size:</strong> يغير حجم الخط.</p>
+</section>
+
+<section class="lesson" id="lesson-ai">
+  <h2>الدرس الثالث: مقدمة في الذكاء الاصطناعي</h2>
+  <p>الذكاء الاصطناعي هو مجال في التكنولوجيا يهدف إلى تطوير أنظمة تستطيع تنفيذ مهام تتطلب عادةً قدرات ذهنية بشرية.</p>
+
+  <h3>أمثلة على استخداماته:</h3>
+  <p>• المساعدات الذكية.</p>
+  <p>• ترجمة اللغات.</p>
+  <p>• التعرف على الصور.</p>
+  <p>• المساعدة في التعلم والبحث.</p>
+</section>
+
+<section class="lesson" id="about">
+  <h2>من نحن؟</h2>
+  <p>عالمي البرمجي منصة تعليمية بسيطة تساعد المبتدئين على اكتشاف البرمجة والتكنولوجيا والذكاء الاصطناعي.</p>
+</section>
+
+</main>
+
 <footer>
-  جميع الحقوق محفوظة © 2026 - عالمي البرمجي
+  <p>© 2026 عالمي البرمجي - جميع الحقوق محفوظة</p>
 </footer>
 
 </body>
 </html>
+
 
 
