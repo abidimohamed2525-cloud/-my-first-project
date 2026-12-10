@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عالمي البرمجي</title>
+
 <style>
 * { box-sizing: border-box; scroll-behavior: smooth; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -14,48 +16,125 @@ body {
   color: white;
   line-height: 1.8;
 }
-header, footer { background: #111c32; text-align: center; padding: 20px; }
-header h1 { color: #38bdf8; margin: 0; }
-nav {
-  display: flex; justify-content: center; flex-wrap: wrap;
-  gap: 20px; padding: 15px; background: #16243d;
+
+header, footer {
+  background: #111c32;
+  text-align: center;
+  padding: 20px;
 }
+
+header h1, h2, h3 { color: #38bdf8; }
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 15px;
+  background: #16243d;
+}
+
 nav a { color: white; text-decoration: none; }
-nav a:hover { color: #38bdf8; }
+
 .hero {
-  text-align: center; padding: 55px 20px;
+  text-align: center;
+  padding: 55px 20px;
   background: linear-gradient(135deg, #111c32, #172554);
 }
-.hero h2 { color: #38bdf8; }
-.container { width: 90%; max-width: 1000px; margin: auto; padding: 30px 0; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 20px; }
-.card, .lesson, .quiz {
-  background: #16243d; padding: 22px; border-radius: 12px;
-  border: 1px solid #263b5d; margin-bottom: 22px;
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 0;
 }
-h2, h3 { color: #38bdf8; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card, .lesson, .quiz {
+  background: #16243d;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #263b5d;
+  margin-bottom: 22px;
+}
+
 .btn, button {
-  display: inline-block; background: #0284c7; color: white;
-  text-decoration: none; padding: 10px 18px; border: 0;
-  border-radius: 8px; cursor: pointer; font-size: 16px;
+  display: inline-block;
+  background: #0284c7;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
   margin-top: 10px;
 }
+
 .btn:hover, button:hover { background: #0369a1; }
+
 pre {
-  background: #050b16; padding: 15px; border-radius: 8px;
-  direction: ltr; text-align: left; overflow-x: auto; color: #7dd3fc;
+  background: #050b16;
+  padding: 15px;
+  border-radius: 8px;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  color: #7dd3fc;
 }
+
 .question {
-  background: #0b1120; padding: 15px; margin: 15px 0;
+  background: #0b1120;
+  padding: 15px;
+  margin: 18px 0;
+  border-radius: 8px;
+  border: 1px solid #263b5d;
+}
+
+.question label {
+  display: block;
+  padding: 9px;
+  margin: 5px 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.question label:hover { background: #1e3352; }
+
+.feedback {
+  font-weight: bold;
+  margin-top: 12px;
+  padding: 8px;
   border-radius: 8px;
 }
-.question label { display: block; padding: 5px; cursor: pointer; }
+
+.correct {
+  color: #4ade80;
+  background: #123525;
+}
+
+.wrong {
+  color: #f87171;
+  background: #451b25;
+}
+
 #result {
-  margin-top: 20px; padding: 15px; border-radius: 8px;
-  background: #0b1120; font-weight: bold;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  background: #0b1120;
+  font-weight: bold;
+  text-align: center;
+  font-size: 18px;
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -79,17 +158,20 @@ pre {
 
 <section id="courses">
   <h2>ماذا تريد أن تتعلم؟</h2>
+
   <div class="cards">
     <div class="card">
       <h3>تعلم البرمجة</h3>
       <p>ابدأ تعلم HTML واكتشف أساسيات بناء المواقع.</p>
       <a href="#lesson-html" class="btn">ابدأ التعلم</a>
     </div>
+
     <div class="card">
       <h3>الذكاء الاصطناعي</h3>
       <p>اكتشف الذكاء الاصطناعي وكيف يعمل.</p>
       <a href="#lesson-ai" class="btn">اكتشف المزيد</a>
     </div>
+
     <div class="card">
       <h3>تطوير المواقع</h3>
       <p>تعلم تنسيق المواقع باستخدام CSS.</p>
@@ -109,8 +191,8 @@ pre {
 </section>
 
 <section class="quiz" id="quiz-html">
-  <h2>اختبر معلوماتك في HTML</h2>
-  <p>أجب عن الأسئلة الثلاثة ثم اضغط على زر التصحيح.</p>
+  <h2>🧠 اختبر معلوماتك في HTML</h2>
+  <p>اختر إجابة لكل سؤال، وستظهر لك النتيجة مباشرة!</p>
 
   <form id="quizForm">
 
@@ -119,6 +201,7 @@ pre {
       <label><input type="radio" name="q1" value="a"> تعديل ألوان الصفحة فقط</label>
       <label><input type="radio" name="q1" value="b"> بناء هيكل صفحة الويب</label>
       <label><input type="radio" name="q1" value="c"> تشغيل الألعاب فقط</label>
+      <div class="feedback" id="feedback-q1" aria-live="polite"></div>
     </div>
 
     <div class="question">
@@ -126,6 +209,7 @@ pre {
       <label><input type="radio" name="q2" value="a"> &lt;h1&gt;</label>
       <label><input type="radio" name="q2" value="b"> &lt;img&gt;</label>
       <label><input type="radio" name="q2" value="c"> &lt;p&gt;</label>
+      <div class="feedback" id="feedback-q2" aria-live="polite"></div>
     </div>
 
     <div class="question">
@@ -133,10 +217,11 @@ pre {
       <label><input type="radio" name="q3" value="a"> &lt;h1&gt;</label>
       <label><input type="radio" name="q3" value="b"> &lt;p&gt;</label>
       <label><input type="radio" name="q3" value="c"> &lt;footer&gt;</label>
+      <div class="feedback" id="feedback-q3" aria-live="polite"></div>
     </div>
 
-    <button type="button" onclick="checkAnswers()">تحقق من الإجابات</button>
-    <button type="reset" onclick="document.getElementById('result').textContent=''">إعادة الاختبار</button>
+    <button type="button" onclick="checkAnswers()">تحقق من النتيجة</button>
+    <button type="reset" onclick="resetQuiz()">إعادة الاختبار</button>
   </form>
 
   <div id="result" aria-live="polite"></div>
@@ -171,8 +256,74 @@ pre {
 </footer>
 
 <script>
+const answers = {
+  q1: "b",
+  q2: "c",
+  q3: "a"
+};
+
+let scores = {};
+
+function playSound(isCorrect) {
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    const audio = new AudioContextClass();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.frequency.value = isCorrect ? 750 : 220;
+    oscillator.type = "sine";
+
+    gain.gain.setValueAtTime(0.12, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, audio.currentTime + 0.22
+    );
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.22);
+
+    oscillator.onended = () => audio.close();
+  } catch (error) {
+    // يستمر الاختبار حتى إذا لم يدعم المتصفح الصوت.
+  }
+}
+
+function showFeedback(question) {
+  const selected = document.querySelector(
+    'input[name="' + question + '"]:checked'
+  );
+
+  if (!selected) return;
+
+  const feedback = document.getElementById("feedback-" + question);
+  const isCorrect = selected.value === answers[question];
+
+  scores[question] = isCorrect;
+
+  if (isCorrect) {
+    feedback.className = "feedback correct";
+    feedback.textContent = "✅ أحسنت! إجابة صحيحة 🎉";
+  } else {
+    feedback.className = "feedback wrong";
+    feedback.textContent = "❌ ليست صحيحة، حاول مرة أخرى!";
+  }
+
+  playSound(isCorrect);
+  document.getElementById("result").textContent = "";
+}
+
+document.querySelectorAll('#quizForm input[type="radio"]').forEach(input => {
+  input.addEventListener("change", () => {
+    showFeedback(input.name);
+  });
+});
+
 function checkAnswers() {
-  const answers = { q1: "b", q2: "c", q3: "a" };
   let score = 0;
   let unanswered = 0;
 
@@ -191,24 +342,31 @@ function checkAnswers() {
   const result = document.getElementById("result");
 
   if (unanswered > 0) {
-    result.textContent = "أجب عن جميع الأسئلة أولاً. بقيت " + unanswered + " أسئلة.";
+    result.textContent = "⚠️ أجب عن جميع الأسئلة أولاً.";
     return;
   }
 
-  let message = "حاول مرة أخرى، وراجع الدرس ثم أعد الاختبار.";
   if (score === 3) {
-    message = "ممتاز! لقد أجبت عن جميع الأسئلة بشكل صحيح.";
+    result.textContent = "🏆 ممتاز! نتيجتك 3 من 3. أنت بطل HTML!";
   } else if (score === 2) {
-    message = "عمل جيد! بقيت إجابة واحدة لتصل إلى العلامة الكاملة.";
+    result.textContent = "👏 عمل رائع! نتيجتك 2 من 3. واصل التعلم!";
+  } else {
+    result.textContent = "💪 نتيجتك " + score +
+      " من 3. لا تستسلم، راجع الدرس وحاول مجدداً!";
   }
+}
 
-  result.textContent = "نتيجتك: " + score + " من 3. " + message;
+function resetQuiz() {
+  scores = {};
+
+  document.querySelectorAll(".feedback").forEach(feedback => {
+    feedback.textContent = "";
+    feedback.className = "feedback";
+  });
+
+  document.getElementById("result").textContent = "";
 }
 </script>
 
 </body>
 </html>
-
-
-
-
